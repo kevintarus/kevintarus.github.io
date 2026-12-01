@@ -1,0 +1,102 @@
+# Site editor (Sveltia CMS) configuration.
+# Docs: https://sveltiacms.app/en/docs
+#
+# Open https://kevintarus.github.io/admin/ (or tap the footer year 5 times),
+# choose "Sign In with Token" and paste a GitHub fine-grained token that has
+# "Contents: Read and write" on this repository only.
+# Every save is a commit to master, which rebuilds the site in ~1-2 minutes.
+
+backend:
+  name: github
+  repo: kevintarus/kevintarus.github.io
+  branch: master
+  commit_messages:
+    create: "Create {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+site_url: https://kevintarus.github.io
+display_url: https://kevintarus.github.io
+
+# Uploaded images go here and are referenced as /assets/img/posts/<file>.
+media_folder: assets/img/posts
+public_folder: /assets/img/posts
+
+media_libraries:
+  all:
+    # Shrink uploads in the browser before they are committed.
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 1600
+        height: 1600
+    slugify_filename: true
+
+collections:
+  - name: posts
+    label: Articles
+    label_singular: Article
+    folder: _posts
+    create: true
+    delete: true
+    # Jekyll needs YYYY-MM-DD-title.md; the part after the date becomes the URL.
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{date | date('YYYY-MM-DD')}})"
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    preview_path: "posts/{{slug}}/"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: date
+        label: Publish date
+        widget: datetime
+        format: "YYYY-MM-DD HH:mm:ss ZZ"
+        default: "{{now}}"
+      - { name: author, label: Author, widget: hidden, default: Tarus }
+      - name: description
+        label: Summary
+        widget: text
+        required: false
+        hint: One or two sentences. Shown on the home page and in link previews (LinkedIn, X, WhatsApp).
+      - name: categories
+        label: Categories
+        widget: list
+        required: false
+        hint: "Up to two levels, e.g. Labs, or Blog then Labs. Existing: Blog, Labs, Posts, Projects, Scripts."
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        hint: Lowercase keywords, e.g. linux, networking.
+      - name: image
+        label: Cover image
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: path, label: Image, widget: image, required: false }
+          - { name: alt, label: Image description, widget: string, required: false }
+      - { name: pin, label: Pin to top of home page, widget: boolean, default: false, required: false }
+      - name: published
+        label: Published
+        widget: boolean
+        default: true
+        hint: Turn off to keep the article as a hidden draft. It stays in the editor but is not shown on the site.
+      - { name: body, label: Article, widget: markdown }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: about
+        label: About page
+        file: _tabs/about.md
+        fields:
+          - { name: icon, label: Icon, widget: hidden, default: fas fa-info-circle }
+          - { name: order, label: Order, widget: hidden, default: 4 }
+          - { name: body, label: Content, widget: markdown }

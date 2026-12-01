@@ -1,0 +1,22 @@
+<!--
+  Chirpy calls this include at the end of <head> on every page.
+  Hidden shortcut to the site editor: tap/click the year in the footer
+  ("© 2026") 5 times within 3 seconds to open /admin/.
+  This only hides the link. The editor itself is protected by GitHub sign-in.
+-->
+<script>
+  (function () {
+    var taps = 0;
+    var timer = null;
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest || !event.target.closest('footer time')) return;
+      taps += 1;
+      clearTimeout(timer);
+      timer = setTimeout(function () { taps = 0; }, 3000);
+      if (taps >= 5) {
+        taps = 0;
+        window.location.href = '{{ "/admin/" | relative_url }}';
+      }
+    });
+  })();
+</script>

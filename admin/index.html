@@ -1,0 +1,19 @@
+---
+# Keep the editor out of sitemap.xml; no layout, served as-is.
+sitemap: false
+layout: null
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Site Editor</title>
+    <link rel="icon" href="/assets/img/favicons/favicon.ico" />
+  </head>
+  <body>
+    <!-- Sveltia CMS reads ./config.yml. Version pinned; update it deliberately. -->
+    <script src="https://unpkg.com/@sveltia/cms@0.268.0/dist/sveltia-cms.js"></script>
+  </body>
+</html>
