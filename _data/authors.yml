@@ -1,0 +1,6 @@
+# Post authors. Posts use `author: Tarus` in their front matter.
+# See https://chirpy.cotes.page/posts/write-a-new-post/#author-information
+Tarus:
+  name: Kevin Tarus
+  twitter: iamtarus
+  url: https://github.com/kevintarus
